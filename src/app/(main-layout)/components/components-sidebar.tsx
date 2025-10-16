@@ -2,10 +2,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+// Array of components (must be arranged in alphabetical order)
 const components = [
+  { name: "Alerts", href: "/components/alerts" },
   { name: "Buttons", href: "/components/buttons" },
   { name: "Modals", href: "/components/modals" },
-  { name: "Alerts", href: "/components/alerts" },
 ];
 
 export function ComponentsSidebar() {
@@ -15,13 +16,17 @@ export function ComponentsSidebar() {
     <aside className="w-aside border-r border-dotted  min-h-screen px-2 py-4 ">
       <h2 className="font-semibold text-sm mb-3 pl-1">Core</h2>
       <nav className="space-y-1">
-        {components.map((component) => {
-          const isActive = pathname === component.href;
+        {components.map(component => {
+          const isActive = pathname === component.href; // find active class using hooks usePathname()
           return (
             <Link
               key={component.href}
               href={component.href}
-              className={`block px-2 py-2 rounded-md text-sm ${isActive ? "bg-secondary text-secondary-foreground font-medium" : "text-muted-foreground hover:bg-secondary hover:text-secondary-foreground"}`}
+              className={`block px-2 py-2 rounded-md text-sm ${
+                isActive
+                  ? "bg-secondary text-secondary-foreground font-medium"
+                  : "text-muted-foreground hover:bg-secondary hover:text-secondary-foreground"
+              }`}
             >
               {component.name}
             </Link>
